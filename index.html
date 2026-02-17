@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarivex — Clarity before the conversation.</title>
+    <meta name="description" content="AI-powered prospect intelligence for high-ticket sales teams. Know your prospect before you pitch them.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Color Palette */
+            --navy:      #0D1B2A;
+            --blue:      #2563EB;
+            --blue-hover:#1D4ED8;
+            --sky:       #0EA5E9;
+            --white:     #FFFFFF;
+            --off-white: #F8FAFC;
+            --slate:     #64748B;
+            --dark-text: #1E293B;
+            --success:   #10B981;
+            --warning:   #F59E0B;
+            --danger:    #EF4444;
+            --border:    #E2E8F0;
+            --glass:     rgba(255, 255, 255, 0.85);
+            --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --premium-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
+            
+            /* Typography */
+            --font-main: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+            
+            /* Spacing */
+            --container-width: 1200px;
+            --section-padding: 120px;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--slate);
+            line-height: 1.7;
+            font-size: 16px;
+            background-color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            color: var(--dark-text);
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* Utilities */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .grid {
+            display: grid;
+        }
+        
+        .grid-2 {
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-white {
+            color: var(--white);
+        }
+
+        .text-navy {
+            color: var(--navy);
+        }
+
+        .bg-navy {
+            background-color: var(--navy);
+        }
+
+        .bg-white {
+            background-color: var(--white);
+        }
+
+        .bg-off-white {
+            background-color: var(--off-white);
+        }
+
+        .pill-btn {
+            display: inline-block;
+            background-color: var(--blue);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-2px);
+            background-color: var(--blue-hover);
+        }
+
+        .pill-btn.outline {
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+        }
+
+        .pill-btn.outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .pill-btn.small {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+
+        /* SECTION 1: NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            z-index: 1000;
+            border-bottom: 1px solid transparent;
+            transition: background 0.3s ease, border-bottom 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav .nav-content {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            color: var(--slate);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            color: var(--navy);
+        }
+
+        /* SECTION 2: HERO */
+        section.hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--navy);
+            overflow: hidden;
+            padding-top: 64px; 
+        }
+
+        /* Decorative Backgrounds */
+        .hero-orb {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #2563EB 0%, rgba(37,99,235,0) 70%);
+            opacity: 0.15;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+        
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 900px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 100px;
+            color: var(--sky);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 32px;
+        }
+
+        .hero-headline {
+            font-size: 88px;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.0;
+            letter-spacing: -3px;
+            margin-bottom: 24px;
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 640px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 48px;
+        }
+        
+        .hero-industries {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .hero-industry-tag {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.45);
+            padding: 4px 12px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+            white-space: nowrap;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform:translateY(0) translateX(-50%);}
+            40% {transform:translateY(-10px) translateX(-50%);}
+            60% {transform:translateY(-5px) translateX(-50%);}
+        }
+
+        /* SECTION 3: PROBLEM */
+        section.problem {
+            background-color: var(--navy);
+            padding: var(--section-padding) 0;
+            color: var(--white);
+        }
+
+        .problem-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .problem-headline {
+            font-size: 56px;
+            color: var(--white);
+            max-width: 800px;
+            margin: 0 auto 24px auto;
+        }
+        
+        .problem-sub {
+            font-size: 20px;
+            color: var(--slate);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+        }
+
+        .problem-card h3 {
+            color: var(--white);
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .problem-card p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 16px;
+        }
+        
+        .problem-number {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--blue);
+            opacity: 0.4;
+            line-height: 1;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* SECTION 4: SOLUTION */
+        section.solution {
+            padding: var(--section-padding) 0;
+            background-color: var(--white);
+        }
+
+        .solution-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .solution-eyebrow {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--blue);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .solution-headline {
+            font-size: 48px;
+            color: var(--dark-text);
+            margin-bottom: 24px;
+        }
+
+        .solution-body {
+            font-size: 18px;
+            color: var(--slate);
+            margin-bottom: 40px;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .check-icon {
+            color: var(--blue);
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--premium-shadow);
+            padding: 32px;
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid var(--border);
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pc-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .pc-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--slate);
+            margin-right: 16px;
+        }
+
+        .pc-info h4 {
+            font-size: 17px;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+
+        .pc-info span {
+            font-size: 13px;
+            color: var(--slate);
+        }
+
+        .pc-badges {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 100px;
+            text-transform: uppercase;
+        }
+
+        .badge.success {
+            background-color: var(--success);
+            color: var(--white);
+        }
+
+        .badge.warning {
+            background-color: var(--warning);
+            color: var(--white);
+        }
+
+        .pc-divider {
+            height: 1px;
+            background-color: var(--border);
+            margin: 20px 0;
+        }
+
+        .pc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .pc-label {
+            font-size: 12px;
+            color: var(--slate);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .pc-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark-text);
+            text-align: right;
+        }
+
+        .pc-brief {
+            background-color: #EFF6FF; /* very light blue */
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .pc-brief-label {
+            font-size: 11px;
+            color: var(--blue);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .pc-brief-text {
+            font-size: 13px;
+            color: var(--slate);
+            font-style: italic;
+            line-height: 1.5;
+        }
+        
+        .pc-sources {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+        
+        .source-pill {
+            font-size: 10px;
+            background-color: #F1F5F9;
+            color: var(--slate);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* SECTION 5: HOW IT WORKS */
+        section.how-it-works {
+            padding: var(--section-padding) 0;
+            background-color: var(--off-white);
+        }
+
+        .section-headline {
+            font-size: 56px;
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--dark-text);
+        }
+
+        .section-sub {
+            font-size: 20px;
+            text-align: center;
+            color: var(--slate);
+            margin-bottom: 80px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+        
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: repeating-linear-gradient(to right, var(--border) 0, var(--border) 8px, transparent 8px, transparent 16px);
+            z-index: 0;
+        }
+
+        .step-card {
+            position: relative;
+            z-index: 1;
+            background-color: var(--off-white); 
+            /* To hide the line behind the text content if needed, but here structure is distinct */
+        }
+        
+        .step-circle {
+            width: 48px;
+            height: 48px;
+            background-color: var(--white);
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.1);
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: var(--slate);
+        }
+
+        /* SECTION 6: MODULES */
+        section.modules {
+            padding: var(--section-padding) 0;
+            background-color: var(--white);
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .module-card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .module-card:hover {
+            box-shadow: var(--card-shadow);
+            transform: translateY(-4px);
+            border-color: var(--blue);
+        }
+
+        .module-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .module-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .credit-pill {
+            font-size: 11px;
+            color: var(--blue);
+            background-color: #EFF6FF;
+            padding: 4px 8px;
+            border-radius: 100px;
+            font-weight: 600;
+        }
+
+        .module-desc {
+            font-size: 14px;
+            color: var(--slate);
+            line-height: 1.5;
+        }
+
+        /* SECTION 7: INDUSTRIES */
+        section.industries {
+            padding: var(--section-padding) 0;
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        .industry-sub {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 80px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .industry-headline {
+            color: var(--white);
+            font-size: 56px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .industry-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 32px;
+            transition: background 0.3s ease;
+        }
+
+        .industry-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .ind-emoji {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .ind-title {
+            font-size: 18px;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .ind-pain {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 24px;
+            min-height: 42px;
+        }
+
+        .ind-stat {
+            font-size: 13px;
+            color: var(--sky);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        .ind-stat::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--sky);
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        /* SECTION 8: PRICING */
+        section.pricing {
+            padding: var(--section-padding) 0;
+            background-color: var(--off-white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 40px 32px;
+            border: 1px solid var(--border);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--blue);
+            transform: scale(1.05);
+            box-shadow: 0 32px 80px rgba(37,99,235,0.15);
+            z-index: 2;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--blue);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 100px;
+            text-transform: uppercase;
+        }
+
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 16px;
+        }
+
+        .plan-price {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--dark-text);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        
+        .plan-period {
+            font-size: 18px;
+            color: var(--slate);
+            font-weight: 400;
+        }
+
+        .plan-credits {
+            font-size: 18px;
+            color: var(--blue);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .plan-est {
+            font-size: 14px;
+            color: var(--slate);
+            margin-bottom: 32px;
+        }
+
+        .plan-divider {
+            height: 1px;
+            background-color: var(--border);
+            margin-bottom: 32px;
+        }
+
+        .plan-features li {
+            font-size: 15px;
+            color: var(--dark-text);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: var(--blue);
+            font-weight: 700;
+            margin-right: 12px;
+        }
+        
+        .pricing-sub-text {
+            text-align: center;
+            margin-top: 48px;
+            color: var(--slate);
+            font-size: 14px;
+        }
+
+        /* SECTION 9: SOCIAL PROOF & FINAL CTA */
+        section.social-proof {
+            padding: var(--section-padding) 0;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .quote-block {
+            max-width: 900px;
+            margin: 0 auto 120px auto;
+        }
+
+        .stars {
+            color: #F59E0B;
+            font-size: 24px;
+            margin-bottom: 24px;
+            letter-spacing: 4px;
+        }
+
+        .quote-text {
+            font-size: 32px;
+            font-style: italic;
+            color: var(--dark-text);
+            font-weight: 300;
+            line-height: 1.4;
+            margin-bottom: 32px;
+        }
+        
+        .quote-author {
+            font-size: 16px;
+            color: var(--slate);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .final-cta {
+            margin-top: 80px;
+            padding-top: 80px;
+            border-top: 1px solid var(--border);
+        }
+
+        .final-cta h2 {
+            font-size: 56px;
+            margin-bottom: 16px;
+        }
+
+        .final-cta p.sub {
+            font-size: 24px;
+            color: var(--slate);
+            margin-bottom: 48px;
+        }
+        
+        .final-cta-btn {
+            padding: 18px 48px;
+            font-size: 18px;
+        }
+        
+        .trust-line {
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--slate);
+            opacity: 0.7;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 80px 0 32px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 80px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .footer-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 32px;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .footer-bottom a {
+            margin: 0 12px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero-headline { font-size: 64px; }
+            .problem-grid, .industry-grid, .pricing-grid, .steps-container, .module-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .steps-container::before { display: none; }
+            .pricing-card.featured { transform: scale(1); }
+            :root { --section-padding: 80px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            
+            /* Mobile Nav Overlay */
+            nav.mobile-open .nav-links {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 32px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+                border-bottom: 1px solid var(--border);
+            }
+
+            .hero-headline { font-size: 48px; letter-spacing: -2px; }
+            .solution-layout { grid-template-columns: 1fr; }
+            .profile-card { margin-top: 40px; }
+            
+            .problem-grid, .industry-grid, .pricing-grid, .steps-container, .module-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            
+            .section-headline { font-size: 40px; }
+            .problem-headline { font-size: 40px; }
+            .industry-headline { font-size: 40px; }
+            
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">Clarivex</a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="toggleMenu()">☰</button>
+            <div class="nav-links">
+                <a href="#product">Product</a>
+                <a href="#industries">Industries</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#" class="pill-btn small">Request Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-orb"></div>
+        <div class="hero-grid"></div>
+        
+        <div class="container hero-content fade-in-up">
+            <div class="hero-pill">AI-Powered Prospect Intelligence</div>
+            <h1 class="hero-headline">Clarity before the conversation.</h1>
+            <p class="hero-sub">Clarivex enriches every lead with financial intelligence, lifestyle signals, and AI-generated sales briefs — so your team walks into every conversation knowing exactly who they're talking to and how to close them.</p>
+            
+            <div class="hero-ctas">
+                <a href="#" class="pill-btn">Request a Demo</a>
+                <a href="#" class="pill-btn outline">See the Platform</a>
+            </div>
+
+            <div class="hero-industries">
+                <span class="hero-industry-tag">Vacation Ownership</span>
+                <span class="hero-industry-tag">Luxury Real Estate</span>
+                <span class="hero-industry-tag">Wealth Management</span>
+                <span class="hero-industry-tag">Private Aviation</span>
+                <span class="hero-industry-tag">Luxury Automotive</span>
+            </div>
+        </div>
+
+        <div class="scroll-down">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem" id="problem">
+        <div class="container">
+            <div class="problem-header fade-in-up">
+                <h2 class="problem-headline">Your team is spending their best hours on the wrong people.</h2>
+                <p class="problem-sub">High-ticket sales teams lose more deals to wasted time than to bad salesmanship.</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card fade-in-up stagger-1">
+                    <span class="problem-number">01</span>
+                    <h3>Blind Presentations</h3>
+                    <p>You've invested in a tour, a room, a rep's time — but you know almost nothing about the person sitting across from you. That information gap costs you deals every single day.</p>
+                </div>
+                <div class="problem-card fade-in-up stagger-2">
+                    <span class="problem-number">02</span>
+                    <h3>Generic Pitches</h3>
+                    <p>A $400K-income tech executive and a $60K school teacher both filled out your form. Your rep is pitching them identically. One of them is insulted. The other is confused.</p>
+                </div>
+                <div class="problem-card fade-in-up stagger-3">
+                    <span class="problem-number">03</span>
+                    <h3>Invisible Signals</h3>
+                    <p>The prospect who just sold their company, got promoted to VP, or owns four investment properties is your easiest close. But that intelligence is buried where your team will never look.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="product">
+        <div class="container">
+            <div class="solution-layout">
+                <div class="solution-text fade-in-up">
+                    <span class="solution-eyebrow">THE CLARIVEX PLATFORM</span>
+                    <h2 class="solution-headline">Complete prospect intelligence. Delivered before you dial.</h2>
+                    <p class="solution-body">Clarivex connects to your lead flow and automatically builds a complete intelligence brief on every prospect — pulling from financial databases, professional networks, property records, and social signals. Your team gets a full picture in under 60 seconds.</p>
+                    
+                    <div class="feature-row">
+                        <span class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <div>
+                            <strong>Modular data enrichment</strong><br>
+                            <span style="font-size:14px; color:var(--slate);">Choose exactly which intelligence modules matter for your sales process</span>
+                        </div>
+                    </div>
+                    <div class="feature-row">
+                        <span class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <div>
+                            <strong>AI-generated sales briefs</strong><br>
+                            <span style="font-size:14px; color:var(--slate);">Custom talk tracks, pitch angles, and objection handlers per prospect</span>
+                        </div>
+                    </div>
+                    <div class="feature-row">
+                        <span class="check-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <div>
+                            <strong>Credit-based pricing</strong><br>
+                            <span style="font-size:14px; color:var(--slate);">Only pay for the data you actually need</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Card UI -->
+                <div class="profile-card fade-in-up stagger-2">
+                    <div class="pc-header">
+                        <div class="pc-avatar">JM</div>
+                        <div class="pc-info">
+                            <h4>James R. Mitchell</h4>
+                            <span>Chief Revenue Officer</span>
+                        </div>
+                        <div class="pc-badges">
+                            <span class="badge success">A-TIER</span>
+                            <span class="badge warning">HOT</span>
+                        </div>
+                    </div>
+                    <div class="pc-divider"></div>
+                    
+                    <div class="pc-row">
+                        <span class="pc-label">💰 Est. Income</span>
+                        <span class="pc-value">$380,000 – $480,000</span>
+                    </div>
+                    <div class="pc-row">
+                        <span class="pc-label">🏠 Home Value</span>
+                        <span class="pc-value">$1,240,000 (Scottsdale)</span>
+                    </div>
+                    <div class="pc-row">
+                        <span class="pc-label">👔 Company</span>
+                        <span class="pc-value">Apex Ventures (Series B)</span>
+                    </div>
+                    <div class="pc-row">
+                        <span class="pc-label">👨👩👧 Family</span>
+                        <span class="pc-value">Married · 2 children · Age 52</span>
+                    </div>
+                    <div class="pc-row">
+                        <span class="pc-label">⛳ Interests</span>
+                        <span class="pc-value">Golf · Luxury Travel · Wine</span>
+                    </div>
+
+                    <div class="pc-brief">
+                        <span class="pc-brief-label">RECOMMENDED APPROACH</span>
+                        <p class="pc-brief-text">Lead with exclusivity and ROI. James is results-driven — show him the 10-year cost comparison versus rental. Mention the owner golf events; he's active on the course.</p>
+                    </div>
+
+                    <div class="pc-sources">
+                        <span class="source-pill">PDL</span>
+                        <span class="source-pill">LinkedIn</span>
+                        <span class="source-pill">Property Records</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-headline fade-in-up">From lead to intelligence in 60 seconds.</h2>
+            <p class="section-sub fade-in-up">Clarivex works in the background so your team never has to.</p>
+
+            <div class="steps-container">
+                <div class="step-card fade-in-up stagger-1">
+                    <div class="step-circle">1</div>
+                    <h3>Lead Arrives</h3>
+                    <p>A prospect registers, fills a form, submits a card, or is uploaded via CSV or CRM sync.</p>
+                </div>
+                <div class="step-card fade-in-up stagger-2">
+                    <div class="step-circle">2</div>
+                    <h3>Intel Gathered</h3>
+                    <p>Clarivex queries financial databases, property records, professional networks, and social signals simultaneously.</p>
+                </div>
+                <div class="step-card fade-in-up stagger-3">
+                    <div class="step-circle">3</div>
+                    <h3>Brief Generated</h3>
+                    <p>An AI-written sales brief is assembled — talk tracks, pitch angles, objection handlers, qualification score.</p>
+                </div>
+                <div class="step-card fade-in-up stagger-1"> 
+                    <div class="step-circle">4</div>
+                    <h3>Team Closes</h3>
+                    <p>Your rep opens Clarivex, reads a 60-second brief, and walks into the conversation already knowing how to win.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Modules Section -->
+    <section class="modules" id="modules">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2 class="section-headline">Build your intelligence stack.</h2>
+                <p class="section-sub">Modular and credit-based — you select the data that matters for your sales process and only pay for that.</p>
+            </div>
+
+            <div class="module-grid">
+                <!-- Row 1 -->
+                <div class="module-card fade-in-up">
+                    <span class="module-icon">💰</span>
+                    <div class="module-header">
+                        <span class="module-title">Financial Intel</span>
+                        <span class="credit-pill">3 credits</span>
+                    </div>
+                    <p class="module-desc">Income estimation, wealth signals, earning source, HNW detection.</p>
+                </div>
+                <div class="module-card fade-in-up stagger-1">
+                    <span class="module-icon">🏠</span>
+                    <div class="module-header">
+                        <span class="module-title">Property Intel</span>
+                        <span class="credit-pill">2 credits</span>
+                    </div>
+                    <p class="module-desc">Home value, last sale price, equity estimate, ownership history.</p>
+                </div>
+                <div class="module-card fade-in-up stagger-2">
+                    <span class="module-icon">👔</span>
+                    <div class="module-header">
+                        <span class="module-title">Professional Intel</span>
+                        <span class="credit-pill">2 credits</span>
+                    </div>
+                    <p class="module-desc">Verified title, seniority level, career history, LinkedIn data.</p>
+                </div>
+                <div class="module-card fade-in-up stagger-3">
+                    <span class="module-icon">🏢</span>
+                    <div class="module-header">
+                        <span class="module-title">Company Intel</span>
+                        <span class="credit-pill">3 credits</span>
+                    </div>
+                    <p class="module-desc">Revenue estimate, headcount, funding stage, growth signals.</p>
+                </div>
+                
+                <!-- Row 2 -->
+                <div class="module-card fade-in-up">
+                    <span class="module-icon">👨👩👧</span>
+                    <div class="module-header">
+                        <span class="module-title">Family & Lifestyle</span>
+                        <span class="credit-pill">2 credits</span>
+                    </div>
+                    <p class="module-desc">Marital status, children, age, lifestyle classification.</p>
+                </div>
+                <div class="module-card fade-in-up stagger-1">
+                    <span class="module-icon">⛷️</span>
+                    <div class="module-header">
+                        <span class="module-title">Interests</span>
+                        <span class="credit-pill">3 credits</span>
+                    </div>
+                    <p class="module-desc">Hobbies, values profile, luxury affinity score, travel signals.</p>
+                </div>
+                <div class="module-card fade-in-up stagger-2">
+                    <span class="module-icon">🤖</span>
+                    <div class="module-header">
+                        <span class="module-title">AI Sales Brief</span>
+                        <span class="credit-pill">2 credits</span>
+                    </div>
+                    <p class="module-desc">Custom talk track, pitch angle, predicted objections, close strategy.</p>
+                </div>
+                <div class="module-card fade-in-up stagger-3">
+                    <span class="module-icon">🎯</span>
+                    <div class="module-header">
+                        <span class="module-title">Fit Score</span>
+                        <span class="credit-pill">1 credit</span>
+                    </div>
+                    <p class="module-desc">A/B/C tier scoring, red flags, priority ranking, confidence score.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="industries" id="industries">
+        <div class="container">
+            <h2 class="industry-headline fade-in-up">Built for every high-ticket sale.</h2>
+            <p class="industry-sub fade-in-up">If your average deal exceeds $50,000, Clarivex pays for itself with a single additional close per month.</p>
+
+            <div class="industry-grid">
+                <div class="industry-card fade-in-up stagger-1">
+                    <span class="ind-emoji">🏖️</span>
+                    <h3 class="ind-title">Vacation Ownership</h3>
+                    <p class="ind-pain">Know who can close a $300K deal before the presentation starts.</p>
+                    <div class="ind-stat">Avg deal: $200K–$400K</div>
+                </div>
+                <div class="industry-card fade-in-up stagger-2">
+                    <span class="ind-emoji">🏡</span>
+                    <h3 class="ind-title">Luxury Real Estate</h3>
+                    <p class="ind-pain">Stop showing $5M homes to $500K buyers. Save 15+ hours/week.</p>
+                    <div class="ind-stat">Save 15+ hours per agent</div>
+                </div>
+                <div class="industry-card fade-in-up stagger-3">
+                    <span class="ind-emoji">💰</span>
+                    <h3 class="ind-title">Wealth Management</h3>
+                    <p class="ind-pain">Identify $1M+ AUM prospects before your competitors do.</p>
+                    <div class="ind-stat">LTV: $50K+ in annual fees</div>
+                </div>
+                <div class="industry-card fade-in-up stagger-1">
+                    <span class="ind-emoji">🚗</span>
+                    <h3 class="ind-title">Luxury Automotive</h3>
+                    <p class="ind-pain">Not everyone who books a test drive is buying. Know who is.</p>
+                    <div class="ind-stat">Avg deal: $180K–$500K</div>
+                </div>
+                <div class="industry-card fade-in-up stagger-2">
+                    <span class="ind-emoji">✈️</span>
+                    <h3 class="ind-title">Private Aviation</h3>
+                    <p class="ind-pain">Jet card and fractional sales start with net worth verification.</p>
+                    <div class="ind-stat">Avg deal: $150K–$800K</div>
+                </div>
+                <div class="industry-card fade-in-up stagger-3">
+                    <span class="ind-emoji">🛥️</span>
+                    <h3 class="ind-title">Yacht & Marine</h3>
+                    <p class="ind-pain">Match the right vessel to the right buyer from the first conversation.</p>
+                    <div class="ind-stat">Avg deal: $500K–$5M+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2 class="section-headline">Transparent, credit-based pricing.</h2>
+                <p class="section-sub">Buy credits. Assign modules. Only pay for the intelligence you actually need.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Starter -->
+                <div class="pricing-card fade-in-up stagger-1">
+                    <h3 class="plan-name">Starter</h3>
+                    <div class="plan-price">$99<span style="font-size:18px; color:var(--slate);">/month</span></div>
+                    <div class="plan-credits">500 credits</div>
+                    <div class="plan-est">~62 leads/month</div>
+                    
+                    <div class="plan-divider"></div>
+                    
+                    <ul class="plan-features">
+                        <li>5 data modules</li>
+                        <li>CSV upload</li>
+                        <li>Standard A/B/C scoring</li>
+                        <li>Email support</li>
+                        <li>1 user seat</li>
+                    </ul>
+                    
+                    <a href="#" class="pill-btn outline" style="width:100%; text-align:center; color:var(--blue); border-color:var(--border);">Get Started</a>
+                </div>
+
+                <!-- Professional -->
+                <div class="pricing-card featured fade-in-up">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3 class="plan-name">Professional</h3>
+                    <div class="plan-price">$299<span style="font-size:18px; color:var(--slate);">/month</span></div>
+                    <div class="plan-credits">2,000 credits</div>
+                    <div class="plan-est">~142 leads/month</div>
+                    
+                    <div class="plan-divider"></div>
+                    
+                    <ul class="plan-features">
+                        <li>All 8 data modules</li>
+                        <li>CRM integration</li>
+                        <li>AI sales briefs</li>
+                        <li>Custom scoring rules</li>
+                        <li>Priority support</li>
+                        <li>5 user seats</li>
+                    </ul>
+                    
+                    <a href="#" class="pill-btn" style="width:100%; text-align:center;">Request Demo</a>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="pricing-card fade-in-up stagger-1">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <div class="plan-price">Custom</div>
+                    <div class="plan-credits">Unlimited</div>
+                    <div class="plan-est">Custom volume</div>
+                    
+                    <div class="plan-divider"></div>
+                    
+                    <ul class="plan-features">
+                        <li>Everything in Professional</li>
+                        <li>White-label options</li>
+                        <li>Dedicated success manager</li>
+                        <li>API access</li>
+                        <li>SOC2 compliance</li>
+                        <li>Unlimited seats</li>
+                    </ul>
+                    
+                    <a href="#" class="pill-btn outline" style="width:100%; text-align:center; color:var(--blue); border-color:var(--border);">Contact Sales</a>
+                </div>
+            </div>
+            
+            <p class="pricing-sub-text">Credits roll over monthly · No long-term contracts · Cancel anytime · Volume discounts available</p>
+        </div>
+    </section>
+
+    <!-- Social Proof & Final CTA -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="quote-block fade-in-up">
+                <div class="stars">★★★★★</div>
+                <p class="quote-text">"We knew more about our Saturday tour group by Wednesday than we'd typically learn in the first 20 minutes of a presentation. Our close rate improved significantly within the first month."</p>
+                <div class="quote-author">— Director of Sales, Luxury Resort Group, Puerto Vallarta, Mexico</div>
+            </div>
+
+            <div class="final-cta fade-in-up">
+                <h2>Your next deal is already in your pipeline.</h2>
+                <p class="sub">Clarivex tells you exactly who it is.</p>
+                <a href="#" class="pill-btn final-cta-btn">Request a Demo</a>
+                <p class="trust-line">No commitment required · Setup in under 24 hours · Works with your existing CRM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <span class="footer-logo">Clarivex</span>
+                    <p class="footer-desc">AI-powered prospect intelligence for high-ticket sales teams. Clarity before the conversation.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Data Modules</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Industries</h4>
+                    <ul>
+                        <li><a href="#">Vacation Ownership</a></li>
+                        <li><a href="#">Luxury Real Estate</a></li>
+                        <li><a href="#">Wealth Management</a></li>
+                        <li><a href="#">Luxury Automotive</a></li>
+                        <li><a href="#">Private Aviation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Clarivex. All rights reserved. <span>|</span> <a href="#">Privacy Policy</a> <span>|</span> <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Navigation
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            nav.classList.toggle('mobile-open');
+        }
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
